@@ -10,16 +10,7 @@ A small quality of life mod for Hollow Knight: Silksong.
 - **Free Needolin**: playing the Needolin does not consume silk.
 - **Free Clawline**: Clawline does not consume silk.
 - **Extra save slots**: slots 5 to 8, in the same save selection screen. Move right from slot 4, and left from slot 5 to go back.
-- **Kept version backups**: the game no longer deletes the per-version save backups (`userN_<version>.dat`).
 
 ## Options
 
 Change them in game through [ModMenu](https://thunderstore.io/c/hollow-knight-silksong/p/silksong_modding/ModMenu/), or in `BepInEx/config/io.github.aderfi.minimalqol.cfg`.
-
-| Option | Default |
-| --- | --- |
-| `AlwaysCompass` | on |
-| `AlwaysMagnet` | on |
-| `FreeSprint` | on |
-| `FreeNeedolin` | on |
-| `FreeClawline` | on |
