@@ -1,6 +1,6 @@
 # MinimalQoL
 
-A small quality of life mod for Hollow Knight: Silksong, built with BepInEx 5 and HarmonyX.
+A small quality of life mod for Hollow Knight: Silksong.
 
 ## Additions
 
@@ -23,10 +23,3 @@ Change them in game through [ModMenu](https://thunderstore.io/c/hollow-knight-si
 | `FreeSprint` | on |
 | `FreeNeedolin` | on |
 | `FreeClawline` | on |
-| `DebugSilk` (logs every silk consumption) | off |
-
-The extra save slots and the kept version backups are always active.
-
-## Building
-
-Run `dotnet build`. To also copy the mod to your game, create `SilksongPath.props` with `dotnet new silksongpath` and set your game folder in it.
