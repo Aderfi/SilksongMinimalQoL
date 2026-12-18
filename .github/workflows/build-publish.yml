@@ -34,6 +34,7 @@ jobs:
       is-new-version: ${{ !fromJSON(steps.needs-release.outputs.exists || 'true') }}
       thunderstore-artifact-id: ${{ steps.thunderstore-artifact.outputs.artifact-id }}
       nuget-artifact-id: ${{ steps.nuget-artifact.outputs.artifact-id }}
+      dll-artifact-id: ${{ steps.dll-artifact.outputs.artifact-id }}
 
     steps:
     - uses: actions/checkout@v7
@@ -62,6 +63,12 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         path: nuget/*.nupkg
+        archive: false
+    - name: Upload dll artifact
+      id: dll-artifact
+      uses: actions/upload-artifact@v7
+      with:
+        path: bin/Release/netstandard2.1/MinimalQoL.dll
         archive: false
     - name: Check if release needed
       id: needs-release
@@ -191,6 +198,29 @@ jobs:
           Build attested at ${{ needs.build.outputs.attestation-url }}
         files: |
           thunderstore/dist/*.zip
+
+  # Publish the dll of every push as its own GitHub release, independently of allow-release
+  release-dll:
+    needs:
+      - build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+
+    steps:
+    - name: Download artifact
+      uses: actions/download-artifact@v8
+      with:
+        artifact-ids: ${{ needs.build.outputs.dll-artifact-id }}
+        path: dist
+        skip-decompress: true
+    - name: Release
+      uses: softprops/action-gh-release@v3
+      with:
+        tag_name: v${{ needs.build.outputs.version }}-build.${{ github.run_number }}
+        target_commitish: ${{ github.sha }}
+        generate_release_notes: true
+        fail_on_unmatched_files: true
+        files: dist/MinimalQoL.dll
 
   secret-check:
     runs-on: ubuntu-latest
